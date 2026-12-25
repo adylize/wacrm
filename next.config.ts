@@ -68,6 +68,14 @@ const APP_LOCALE = ["en", "pt", "es", "ko"].includes(process.env.NEXT_PUBLIC_APP
   : "en";
 
 const nextConfig: NextConfig = {
+  // `next build` type-checks with tsconfig.build.json, which leaves out test
+  // files. Hosts that wrap this file at build time (Hostinger replaces it with
+  // a `module.exports` shim) would otherwise break src/next-config.test.ts,
+  // which imports this module's default export. `npm run typecheck` still
+  // checks everything, tests included.
+  typescript: {
+    tsconfigPath: "tsconfig.build.json",
+  },
   turbopack: {
     resolveAlias: {
       "@app-messages": `./messages/${APP_LOCALE}.json`,
